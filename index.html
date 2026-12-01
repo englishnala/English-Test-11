@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en" translate="no" class="notranslate">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google" content="notranslate">
+  <title>Ujian Bahasa Inggris Kelas XI</title>
+  <style>
+    :root {
+      --primary: #1e40af;
+      --primary-hover: #1d4ed8;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --danger: #dc2626;
+      --warning: #d97706;
+      --success: #16a34a;
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 30px auto;
+      padding: 0 16px 60px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 28px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08);
+      margin-bottom: 24px;
+      border: 1px solid #e2e8f0;
+    }
+
+    /* Header Sticky */
+    .exam-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #0f172a;
+      color: #fff;
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+
+    .badge-timer {
+      background: #1e293b;
+      border: 1px solid #38bdf8;
+      color: #38bdf8;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .badge-violation {
+      background: #450a0a;
+      border: 1px solid #f87171;
+      color: #fca5a5;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    /* Form Login */
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 1rem;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    .rules-box {
+      background: #fffbeb;
+      border-left: 4px solid var(--warning);
+      padding: 16px;
+      border-radius: 6px;
+      margin: 20px 0;
+      font-size: 0.95rem;
+    }
+
+    .btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 12px 24px;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn:hover { background: var(--primary-hover); }
+    .btn:disabled { background: #94a3b8; cursor: not-allowed; }
+    .btn-success { background: var(--success); }
+    .btn-success:hover { background: #15803d; }
+
+    /* Reading Passage */
+    .reading-box {
+      background: #f8fafc;
+      border-left: 4px solid var(--primary);
+      padding: 18px 20px;
+      margin-bottom: 20px;
+      border-radius: 0 8px 8px 0;
+    }
+
+    .reading-title {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    /* Soal Styling */
+    .question-item {
+      border-bottom: 1px solid #e2e8f0;
+      padding: 20px 0;
+    }
+
+    .question-item:last-child { border-bottom: none; }
+
+    .q-number {
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .option-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .option-label:hover {
+      background: #eff6ff;
+      border-color: #93c5fd;
+    }
+
+    .option-label input {
+      margin-top: 4px;
+      transform: scale(1.15);
+    }
+
+    /* Tabel Benar/Salah & Matching */
+    table.exam-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+    }
+
+    table.exam-table th, table.exam-table td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+    }
+
+    table.exam-table th {
+      background: #f1f5f9;
+      font-weight: 600;
+    }
+
+    table.exam-table td.center {
+      text-align: center;
+      width: 80px;
+    }
+
+    select.match-select {
+      width: 100%;
+      padding: 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      font-size: 0.95rem;
+    }
+
+    /* Modal Peringatan */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      padding: 20px;
+    }
+
+    .modal-box {
+      background: #fff;
+      max-width: 480px;
+      width: 100%;
+      border-radius: 12px;
+      padding: 28px;
+      text-align: center;
+      border-top: 6px solid var(--danger);
+    }
+
+    .section-banner {
+      background: #1e293b;
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 8px;
+      margin: 28px 0 16px;
+      font-weight: 700;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body class="notranslate" translate="no">
+
+  <!-- HEADER UJIAN (Muncul saat ujian berlangsung) -->
+  <div id="examHeader" class="exam-header hidden">
+    <div>
+      <strong id="displayStudentName">Siswa</strong> | <span id="displayStudentClass">Kelas</span>
+    </div>
+    <div style="display: flex; gap: 12px; align-items: center;">
+      <div class="badge-violation">Pelanggaran: <span id="violationCount">0</span> / 3</div>
+      <div class="badge-timer" id="timerDisplay">75:00</div>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- HALAMAN 1: IDENTITAS & ATURAN -->
+    <div id="startScreen" class="card">
+      <h1 style="margin-top:0; color: var(--primary);">Latihan Soal Bahasa Inggris Kelas XI</h1>
+      <p style="color: var(--muted);">Materi: Analytical Exposition, Hortatory Exposition, Report Text, dan Passive Voice (30 Soal).</p>
+
+      <div class="rules-box">
+        <strong>Peraturan Pengerjaan Ujian:</strong>
+        <ul style="margin: 8px 0 0; padding-left: 20px;">
+          <li>Waktu pengerjaan adalah <strong>75 menit</strong>.</li>
+          <li><strong>Dilarang berpindah tab</strong>, membuka aplikasi lain, meminimalkan layar, atau menggunakan fitur <strong>Auto-Translate</strong> browser.</li>
+          <li>Sistem akan memberikan maksimal <strong>3 kali peringatan</strong>. Pada <strong>pelanggaran ke-4</strong>, ujian akan otomatis dikunci dan jawaban langsung terkirim.</li>
+        </ul>
+      </div>
+
+      <form id="studentForm">
+        <div class="form-group">
+          <label for="studentName">Nama Lengkap</label>
+          <input type="text" id="studentName" required placeholder="Contoh: Ahmad Fauzi">
+        </div>
+        <div class="form-group">
+          <label for="studentClass">Kelas</label>
+          <input type="text" id="studentClass" required placeholder="Contoh: XI IPA 2">
+        </div>
+        <div class="form-group">
+          <label for="studentAbsen">Nomor Absen</label>
+          <input type="number" id="studentAbsen" required placeholder="Contoh: 14" min="1" max="60">
+        </div>
+        <button type="submit" class="btn" style="width: 100%; margin-top: 8px;">Mulai Mengerjakan Soal</button>
+      </form>
+    </div>
+
+    <!-- HALAMAN 2: LEMBAR SOAL -->
+    <div id="examScreen" class="hidden">
+      <div id="questionsContainer" class="card"></div>
+      <div style="text-align: right;">
+        <button type="button" id="submitBtn" class="btn btn-success" style="font-size: 1.1rem; padding: 14px 32px;">Selesai & Kirim Jawaban</button>
+      </div>
+    </div>
+
+    <!-- HALAMAN 3: HASIL SELESAI -->
+    <div id="resultScreen" class="card hidden" style="text-align: center;">
+      <h2 style="color: var(--success);">Ujian Telah Selesai!</h2>
+      <p id="resultMessage" style="font-size: 1.05rem;">Jawaban Anda sedang disimpan ke server...</p>
+      <div style="background: #f8fafc; padding: 20px; border-radius: 10px; margin: 20px auto; max-width: 400px; border: 1px solid #e2e8f0;">
+        <div style="font-size: 0.95rem; color: var(--muted);">Nilai Akhir Anda</div>
+        <div id="finalScoreDisplay" style="font-size: 3rem; font-weight: 800; color: var(--primary);">0</div>
+        <div id="finalDetailDisplay" style="font-size: 0.9rem; color: var(--muted);">Benar: 0 dari 30 soal</div>
+      </div>
+      <p id="syncStatus" style="font-weight: 600;"></p>
+    </div>
+  </div>
+
+  <!-- MODAL PERINGATAN PELANGGARAN -->
+  <div id="warningModal" class="modal-overlay">
+    <div class="modal-box">
+      <h2 style="color: var(--danger); margin-top: 0;">⚠️ PERINGATAN PELANGGARAN!</h2>
+      <p id="warningText" style="font-size: 1.05rem; margin-bottom: 16px;"></p>
+      <p style="font-weight: 700; color: var(--danger);" id="warningCounterText"></p>
+      <button type="button" class="btn" onclick="closeWarningModal()">Saya Mengerti & Lanjutkan</button>
+    </div>
+  </div>
+
+<script>
+  // =========================================================================
+  // KONFIGURASI GOOGLE SHEETS WEB APP URL
+  // Ganti teks di bawah ini dengan URL Web App dari Google Apps Script Anda
+  // =========================================================================
+  const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycby2WScmsabebQ8GyCuwutNpKrhFQO0WA-qiswumJmyzYV8tDLF6Y-PZLOxUmgaLmlokbQ/exec";
+
+  // =========================================================================
+  // BANK DATA SOAL & KUNCI JAWABAN (30 SOAL)
+  // =========================================================================
+  const texts = {
+    text1: {
+      title: "Text 1 (Untuk soal nomor 1–4 & 17) — Joining School Clubs Is Good for Students",
+      body: `<p>Many people think that students go to school only to study. However, joining a school club is also very good for them.</p>
+             <p>First, clubs help students make new friends. In a club, students with the same hobby work together, so they learn to cooperate. Second, clubs teach useful skills. For example, members of a debate club learn to speak confidently, and members of a science club learn to solve problems. Third, clubs give students a break from lessons. After a long day in class, a fun activity helps them feel relaxed and happy.</p>
+             <p>In conclusion, school clubs are good for students because they help students make friends, learn new skills, and enjoy school life.</p>`
+    },
+    text2: {
+      title: "Text 2 (Untuk soal nomor 5–8, 18 & 26) — Let's Stop Wasting Food in the School Canteen",
+      body: `<p>Every day, many students throw away food in the school canteen. In my opinion, this bad habit is a serious problem.</p>
+             <p>First, wasted food is a waste of money. Parents work hard to earn that money. Second, food waste is bad for the environment. When food is thrown away, it rots and produces harmful gases. Third, many people in the world do not have enough to eat, so wasting food is unfair to them.</p>
+             <p>Therefore, students ought to take only the food they can finish. They should also bring a lunch box from home if they do not like the canteen menu. In addition, the school could put up posters to remind everyone.</p>`
+    },
+    text3: {
+      title: "Text 3 (Untuk soal nomor 9–12, 22 & 23) — Borobudur Temple",
+      body: `<p>Borobudur is a large Buddhist temple in Magelang, Central Java, Indonesia. It was built in the ninth century and it is the biggest Buddhist temple in the world.</p>
+             <p>The temple is made of stone and has nine levels. The lower six levels are square, and the upper three levels are round. On the top, there is a big stupa. There are more than five hundred Buddha statues around the temple, and many beautiful stone carvings on its walls.</p>
+             <p>Borobudur is a popular place for tourists. Visitors walk around the temple, look at the stone carvings, and watch the sunrise over the hills. Every year, Buddhists celebrate Vesak Day there. In 1991, UNESCO listed Borobudur as a World Heritage Site.</p>`
+    },
+    text4: {
+      title: "Text 4 (Untuk soal nomor 13–16 & 30) — How Tempeh Is Made",
+      body: `<p>Tempeh is a traditional food from Indonesia. It is made from soybeans. First, the soybeans are washed and boiled in water. Then, the skins are removed and the soybeans are dried. After that, a special mold is added to the beans. The beans are wrapped in banana leaves or plastic and kept in a warm place for about two days. Finally, the tempeh is sliced and fried, and it is usually served with rice.</p>`
+    },
+    text5: {
+      title: "Text 5 (Untuk soal nomor 19 & 24) — The Javan Hawk-Eagle",
+      body: `<p>The Javan hawk-eagle is a bird of prey. It belongs to the eagle family and it lives only on the island of Java, Indonesia. In Indonesian, it is called Elang Jawa.</p>
+             <p>An adult bird is about sixty centimeters long. It has dark brown feathers on its back, a light brown neck, and a long crest on its head. Its sharp eyes and curved beak help it to hunt.</p>
+             <p>The Javan hawk-eagle hunts small animals such as birds, lizards, and small mammals. It lives in tropical forests and builds its nest in tall trees. Sadly, it is endangered because the forests where it lives are disappearing.</p>`
+    }
+  };
+
+  const questions = [
+    // BAGIAN A: PILIHAN GANDA (1 - 16)
+    { id: 1, type: "mc", passage: "text1", section: "Bagian A. Pilihan Ganda (Nomor 1–16)", q: "What is the main purpose of the text?", options: ["A. To tell a personal story about a student's club", "B. To explain how to start a school club", "C. To persuade readers that joining school clubs is good for students", "D. To describe the school's club room", "E. To report news about a club competition"], ans: "C" },
+    { id: 2, type: "mc", q: "According to the text, why do students learn to cooperate in a club?", options: ["A. Because they study alone at home", "B. Because they work together with students who have the same hobby", "C. Because teachers give them extra homework", "D. Because they compete in every lesson", "E. Because they read long books together"], ans: "B" },
+    { id: 3, type: "mc", q: "What does the word \"them\" in \"...a fun activity helps them feel relaxed and happy\" refer to?", options: ["A. Lessons", "B. Skills", "C. Clubs", "D. Students", "E. Friends"], ans: "D" },
+    { id: 4, type: "mc", q: "The word \"confidently\" in \"learn to speak confidently\" is closest in meaning to...", options: ["A. with belief in themselves", "B. in a very shy way", "C. without thinking", "D. very quietly", "E. with a lot of anger"], ans: "A" },
+
+    { id: 5, type: "mc", passage: "text2", q: "What is the writer's main recommendation in the text?", options: ["A. Students should cook food at home every day.", "B. Students should stop eating at school.", "C. The school should close the canteen.", "D. Students should buy more food to share.", "E. Students ought to take only the food they can finish."], ans: "E" },
+    { id: 6, type: "mc", q: "According to the text, why is food waste bad for the environment?", options: ["A. It uses too much water in the canteen.", "B. It makes the canteen too crowded.", "C. It makes rivers dry.", "D. Rotting food produces harmful gases.", "E. It breaks the school bins."], ans: "D" },
+    { id: 7, type: "mc", q: "What is the function of the last paragraph (\"Therefore, students ought to...\") in a hortatory exposition?", options: ["A. Thesis", "B. Arguments", "C. Recommendation", "D. Identification", "E. Reiteration"], ans: "C" },
+    { id: 8, type: "mc", q: "The phrase \"ought to\" in \"students ought to take only the food they can finish\" is closest in meaning to...", options: ["A. should", "B. used to", "C. can't", "D. didn't", "E. may not"], ans: "A" },
+
+    { id: 9, type: "mc", passage: "text3", q: "What is the text mainly about?", options: ["A. How Buddhism came to Indonesia", "B. Borobudur and its main features", "C. A holiday trip to Bali", "D. The history of Magelang city", "E. How to build a stone temple"], ans: "B" },
+    { id: 10, type: "mc", q: "What is the function of paragraph 1?", options: ["A. To describe the parts of the temple", "B. To explain how tourists travel to the temple", "C. To tell a personal story about the writer", "D. To ask readers to protect the temple", "E. To introduce the temple and say what kind of place it is"], ans: "E" },
+    { id: 11, type: "mc", q: "Which statement is correct about the structure of the temple?", options: ["A. It has six levels in total.", "B. Its upper three levels are square.", "C. Its lower six levels are square.", "D. It is made of wood.", "E. It has no stupa."], ans: "C" },
+    { id: 12, type: "mc", q: "Why do many tourists visit Borobudur?", options: ["A. Because it is the only temple in Indonesia", "B. Because the entrance is free", "C. Because it was built last year", "D. Because it is a famous temple with beautiful carvings and views", "E. Because it is near a big shopping mall"], ans: "D" },
+
+    { id: 13, type: "mc", passage: "text4", q: "Which sentence is in the passive voice?", options: ["A. Tempeh is a traditional food from Indonesia.", "B. Many people eat tempeh every day.", "C. It is made from soybeans.", "D. Tempeh tastes delicious.", "E. Soybeans grow in warm countries."], ans: "C" },
+    { id: 14, type: "mc", q: "Complete the sentence based on the text: \"First, the soybeans _____ and boiled in water.\"", options: ["A. wash", "B. are washed", "C. is washed", "D. washing", "E. washes"], ans: "B" },
+    { id: 15, type: "mc", q: "Complete the sentence: \"Finally, the tempeh _____ into thin pieces and fried.\"", options: ["A. slices", "B. slicing", "C. slice", "D. are sliced", "E. is sliced"], ans: "E" },
+    { id: 16, type: "mc", q: "Which sentence is the correct passive form of \"People eat tempeh with rice\"?", options: ["A. Tempeh is eaten with rice.", "B. Tempeh is eating with rice.", "C. Tempeh eaten with rice.", "D. Tempeh eats with rice.", "E. Tempeh was eat with rice."], ans: "A" },
+
+    // BAGIAN B: BENAR ATAU SALAH (17 - 21)
+    {
+      id: 17, type: "tf", section: "Bagian B. Benar atau Salah (Nomor 17–21)",
+      q: "Berdasarkan Text 1 (Joining School Clubs Is Good for Students), tentukan pernyataan berikut Benar atau Salah.",
+      statements: [
+        { text: "A. The writer believes that joining a school club is good for students.", ans: "B" },
+        { text: "B. The text says that clubs make students more tired than lessons.", ans: "S" },
+        { text: "C. Members of a science club learn to speak confidently.", ans: "S" },
+        { text: "D. Paragraph 1 states the writer's opinion (thesis) about school clubs.", ans: "B" }
+      ]
+    },
+    {
+      id: 18, type: "tf",
+      q: "Berdasarkan Text 2 (Let's Stop Wasting Food in the School Canteen), tentukan pernyataan berikut Benar atau Salah.",
+      statements: [
+        { text: "A. The writer says that throwing away food wastes money.", ans: "B" },
+        { text: "B. The writer thinks that only a few students throw away food in the canteen.", ans: "S" },
+        { text: "C. The text says that rotting food produces harmful gases.", ans: "B" },
+        { text: "D. The writer says that the school must close the canteen.", ans: "S" }
+      ]
+    },
+    {
+      id: 19, type: "tf", passage: "text5",
+      q: "Berdasarkan Text 5 (The Javan Hawk-Eagle), tentukan pernyataan berikut Benar atau Salah.",
+      statements: [
+        { text: "A. The Javan hawk-eagle belongs to the owl family.", ans: "S" },
+        { text: "B. The bird lives only on the island of Java.", ans: "B" },
+        { text: "C. A fully grown bird is about three meters long.", ans: "S" },
+        { text: "D. It is endangered because the forests where it lives are disappearing.", ans: "B" }
+      ]
+    },
+    {
+      id: 20, type: "tf",
+      q: "Tentukan pernyataan tentang perbedaan analytical exposition dan hortatory exposition berikut Benar atau Salah.",
+      statements: [
+        { text: "A. An analytical exposition ends with a reiteration of the thesis, while a hortatory exposition ends with a recommendation.", ans: "B" },
+        { text: "B. Both texts aim to persuade the reader.", ans: "B" },
+        { text: "C. A hortatory exposition mainly tells past events in time order.", ans: "S" },
+        { text: "D. An analytical exposition usually has no arguments.", ans: "S" }
+      ]
+    },
+    {
+      id: 21, type: "tf",
+      q: "Tentukan pernyataan tentang passive voice berikut Benar atau Salah.",
+      statements: [
+        { text: "A. The passive voice is formed with \"be + past participle\".", ans: "B" },
+        { text: "B. In \"Tempeh is eaten by many people\", the doer of the action is \"tempeh\".", ans: "S" },
+        { text: "C. We can use the passive voice when the action is more important than the doer.", ans: "B" },
+        { text: "D. \"The window was broken by the boy\" is a correct passive sentence.", ans: "B" }
+      ]
+    },
+
+    // BAGIAN C: PILIH LEBIH DARI SATU JAWABAN & MENJODOHKAN (22 - 30)
+    {
+      id: 22, type: "multi", maxSelect: 2, section: "Bagian C. Pilih Lebih dari Satu Jawaban dan Menjodohkan (Nomor 22–30)",
+      q: "Berdasarkan Text 3 (Borobudur Temple), which statements are TRUE about Borobudur? (Pilih 2 jawaban.)",
+      options: ["A. It is in Central Java.", "B. It was built in the twentieth century.", "C. It is made of wood.", "D. It has nine levels.", "E. It is a Hindu temple."],
+      ans: ["A", "D"]
+    },
+    {
+      id: 23, type: "multi", maxSelect: 3,
+      q: "Berdasarkan Text 3 (Borobudur Temple), what do visitors do at Borobudur? (Pilih 3 jawaban.)",
+      options: ["A. They watch the sunrise.", "B. They ski on the sand.", "C. They swim in a lake near the temple.", "D. They look at the stone carvings.", "E. They walk around the temple."],
+      ans: ["A", "D", "E"]
+    },
+    {
+      id: 24, type: "multi", maxSelect: 2,
+      q: "Berdasarkan Text 5 (The Javan Hawk-Eagle), which statements about the structure and language of the text are correct? (Pilih 2 jawaban.)",
+      options: ["A. Paragraph 1 introduces the animal and its group (general classification).", "B. Paragraph 2 tells a personal holiday story.", "C. Paragraph 3 explains how to hunt step by step.", "D. The text uses simple present tense, for example \"lives\" and \"belongs\".", "E. The writer gives a personal opinion with \"I think\"."],
+      ans: ["A", "D"]
+    },
+    {
+      id: 25, type: "multi", maxSelect: 2,
+      q: "Which statements about the language features of an analytical exposition are correct? (Pilih 2 jawaban.)",
+      options: ["A. It uses connectors such as \"first\", \"second\", and \"in conclusion\".", "B. It mainly uses past tense to tell events in time order.", "C. It mainly uses simple present tense.", "D. It uses commands such as \"Open your book\".", "E. It starts with \"Once upon a time\"."],
+      ans: ["A", "C"]
+    },
+    {
+      id: 26, type: "multi", maxSelect: 2,
+      q: "Berdasarkan Text 2 (Wasting Food), which two sentences give a recommendation? (Pilih 2 jawaban.)",
+      options: ["A. \"Every day, many students throw away food in the school canteen.\"", "B. \"Therefore, students ought to take only the food they can finish.\"", "C. \"Parents work hard to earn that money.\"", "D. \"They should also bring a lunch box from home if they do not like the canteen menu.\"", "E. \"When food is thrown away, it rots and produces harmful gases.\""],
+      ans: ["B", "D"]
+    },
+    {
+      id: 27, type: "multi", maxSelect: 2,
+      q: "Complete the sentence with the correct answers. (Pilih 2 jawaban.)<br><em>\"To keep our school clean, every student _____ put rubbish in the bin.\"</em>",
+      options: ["A. should", "B. ought to", "C. ought", "D. should to", "E. are"],
+      ans: ["A", "B"]
+    },
+    {
+      id: 28, type: "multi", maxSelect: 2,
+      q: "Pay attention to the following sentences:<br>1. The soybeans are boiled for thirty minutes.<br>2. The tempeh was eat by many people last night.<br>3. The classrooms were cleaned by the students yesterday.<br>4. A new bridge is build in our village now.<br>5. Coffee is grown in many parts of Indonesia.<br><br>Which two sentences contain errors in the passive voice? (Pilih 2 jawaban.)",
+      options: ["A. Sentence 1", "B. Sentence 2", "C. Sentence 3", "D. Sentence 4", "E. Sentence 5"],
+      ans: ["B", "D"]
+    },
+    {
+      id: 29, type: "multi", maxSelect: 2,
+      q: "Which two sentences below are grammatically CORRECT in the passive voice? (Pilih 2 jawaban.)",
+      options: ["A. The homework was finished by Rina last night.", "B. English is speak in many countries.", "C. The letters were deliver by the postman this morning.", "D. The cake was ate by the children.", "E. Batik is made by hand in many villages."],
+      ans: ["A", "E"]
+    },
+    {
+      id: 30, type: "matching",
+      q: "Berdasarkan Text 4 (How Tempeh Is Made), jodohkan setiap kalimat aktif (1–4) dengan kalimat pasif (A–E) yang memiliki makna sama. Satu pilihan tidak dipakai.",
+      pairs: [
+        { active: "1. Workers boil the soybeans.", ans: "C" },
+        { active: "2. Workers add a special mold to the beans.", ans: "E" },
+        { active: "3. Workers wrap the beans in banana leaves.", ans: "A" },
+        { active: "4. People fry the tempeh.", ans: "B" }
+      ],
+      choices: [
+        { val: "A", label: "A. The beans are wrapped in banana leaves." },
+        { val: "B", label: "B. The tempeh is fried." },
+        { val: "C", label: "C. The soybeans are boiled." },
+        { val: "D", label: "D. The tempeh is sold in markets." },
+        { val: "E", label: "E. A special mold is added to the beans." }
+      ]
+    }
+  ];
+
+  // =========================================================================
+  // VARIABEL STATE UJIAN & ANTI-CHEAT
+  // =========================================================================
+  let studentData = {};
+  let examStarted = false;
+  let examFinished = false;
+  let timeRemaining = 75 * 60; // 75 menit dalam detik
+  let timerInterval = null;
+  let violations = 0;
+  const MAX_VIOLATIONS = 3; // Pelanggaran ke-4 auto submit
+  let lastViolationTime = 0;
+
+  // =========================================================================
+  // RENDER SOAL KE HALAMAN
+  // =========================================================================
+  function renderQuestions() {
+    const container = document.getElementById("questionsContainer");
+    let html = "";
+
+    questions.forEach(item => {
+      if (item.section) {
+        html += `<div class="section-banner">${item.section}</div>`;
+      }
+
+      if (item.passage && texts[item.passage]) {
+        html += `
+          <div class="reading-box">
+            <div class="reading-title">${texts[item.passage].title}</div>
+            ${texts[item.passage].body}
+          </div>
+        `;
+      }
+
+      html += `<div class="question-item" id="qbox_${item.id}">`;
+      html += `<span class="q-number">Nomor ${item.id}.</span>`;
+      html += `<div style="margin-bottom: 12px; font-weight: 500;">${item.q}</div>`;
+
+      // Tipe 1: Pilihan Ganda
+      if (item.type === "mc") {
+        item.options.forEach(opt => {
+          const letter = opt.charAt(0);
+          html += `
+            <label class="option-label">
+              <input type="radio" name="q_${item.id}" value="${letter}">
+              <span>${opt}</span>
+            </label>
+          `;
+        });
+      }
+
+      // Tipe 2: Benar / Salah Matriks
+      else if (item.type === "tf") {
+        html += `<table class="exam-table">
+          <thead>
+            <tr>
+              <th>Pernyataan</th>
+              <th class="center">Benar (B)</th>
+              <th class="center">Salah (S)</th>
+            </tr>
+          </thead>
+          <tbody>`;
+        item.statements.forEach((st, idx) => {
+          html += `
+            <tr>
+              <td>${st.text}</td>
+              <td class="center"><input type="radio" name="q_${item.id}_${idx}" value="B"></td>
+              <td class="center"><input type="radio" name="q_${item.id}_${idx}" value="S"></td>
+            </tr>
+          `;
+        });
+        html += `</tbody></table>`;
+      }
+
+      // Tipe 3: Pilihan Ganda Kompleks (Checkbox dengan batas pilihan)
+      else if (item.type === "multi") {
+        item.options.forEach(opt => {
+          const letter = opt.charAt(0);
+          html += `
+            <label class="option-label">
+              <input type="checkbox" name="q_${item.id}" value="${letter}" onchange="limitCheckbox(this, ${item.id}, ${item.maxSelect})">
+              <span>${opt}</span>
+            </label>
+          `;
+        });
+      }
+
+      // Tipe 4: Menjodohkan
+      else if (item.type === "matching") {
+        html += `<table class="exam-table">
+          <thead>
+            <tr>
+              <th style="width: 45%;">Kalimat Aktif</th>
+              <th>Pasangan Kalimat Pasif</th>
+            </tr>
+          </thead>
+          <tbody>`;
+        item.pairs.forEach((p, idx) => {
+          html += `
+            <tr>
+              <td>${p.active}</td>
+              <td>
+                <select class="match-select" id="q_${item.id}_${idx}">
+                  <option value="">-- Pilih Jawaban --</option>
+                  ${item.choices.map(c => `<option value="${c.val}">${c.label}</option>`).join("")}
+                </select>
+              </td>
+            </tr>
+          `;
+        });
+        html += `</tbody></table>`;
+      }
+
+      html += `</div>`;
+    });
+
+    container.innerHTML = html;
+  }
+
+  function limitCheckbox(checkbox, qId, maxAllowed) {
+    const checked = document.querySelectorAll(`input[name="q_${qId}"]:checked`);
+    if (checked.length > maxAllowed) {
+      checkbox.checked = false;
+      alert(`Untuk nomor ${qId}, Anda hanya dapat memilih maksimal ${maxAllowed} jawaban.`);
+    }
+  }
+
+  // =========================================================================
+  // MULAI UJIAN & TIMER 75 MENIT
+  // =========================================================================
+  document.getElementById("studentForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    studentData = {
+      nama: document.getElementById("studentName").value.trim(),
+      kelas: document.getElementById("studentClass").value.trim(),
+      absen: document.getElementById("studentAbsen").value.trim()
+    };
+
+    document.getElementById("displayStudentName").textContent = studentData.nama;
+    document.getElementById("displayStudentClass").textContent = `${studentData.kelas} (Absen ${studentData.absen})`;
+
+    renderQuestions();
+    document.getElementById("startScreen").classList.add("hidden");
+    document.getElementById("examHeader").classList.remove("hidden");
+    document.getElementById("examScreen").classList.remove("hidden");
+
+    examStarted = true;
+    startTimer();
+    activateAntiCheat();
+  });
+
+  function startTimer() {
+    timerInterval = setInterval(() => {
+      if (examFinished) return;
+      timeRemaining--;
+
+      const mins = Math.floor(timeRemaining / 60);
+      const secs = timeRemaining % 60;
+      document.getElementById("timerDisplay").textContent =
+        `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+
+      if (timeRemaining <= 300) {
+        document.getElementById("timerDisplay").style.color = "#f87171";
+        document.getElementById("timerDisplay").style.borderColor = "#f87171";
+      }
+
+      if (timeRemaining <= 0) {
+        clearInterval(timerInterval);
+        finishExam("Waktu Habis (Auto-Submit)");
+      }
+    }, 1000);
+  }
+
+  // =========================================================================
+  // SISTEM KEAMANAN: DETEKSI TAB, BLUR, & BLOKIR AUTO-TRANSLATE
+  // =========================================================================
+  function triggerViolation(reason) {
+    if (!examStarted || examFinished) return;
+
+    // Debounce 1.5 detik agar event blur + visibilitychange tidak terhitung ganda
+    const now = Date.now();
+    if (now - lastViolationTime < 1500) return;
+    lastViolationTime = now;
+
+    violations++;
+    document.getElementById("violationCount").textContent = Math.min(violations, MAX_VIOLATIONS);
+
+    if (violations <= MAX_VIOLATIONS) {
+      document.getElementById("warningText").textContent =
+        `Terdeteksi aktivitas terlarang: ${reason}. Anda dilarang keluar dari halaman ujian atau menggunakan penerjemah otomatis.`;
+      document.getElementById("warningCounterText").textContent =
+        `Peringatan ke-${violations} dari 3. Pada pelanggaran ke-4, ujian otomatis selesai!`;
+      document.getElementById("warningModal").style.display = "flex";
+    } else {
+      document.getElementById("warningModal").style.display = "none";
+      finishExam("Auto-Submit (Pelanggaran ke-4)");
+    }
+  }
+
+  function closeWarningModal() {
+    document.getElementById("warningModal").style.display = "none";
+  }
+
+  function activateAntiCheat() {
+    // 1. Deteksi pindah tab / minimize
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        triggerViolation("Berpindah tab atau meminimalkan browser");
+      }
+    });
+
+    // 2. Deteksi kehilangan fokus jendela (buka aplikasi lain / split screen)
+    window.addEventListener("blur", () => {
+      triggerViolation("Keluar dari fokus jendela ujian");
+    });
+
+    // 3. Blokir klik kanan & shortcut keyboard
+    document.addEventListener("contextmenu", e => e.preventDefault());
+    document.addEventListener("keydown", e => {
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && ["c", "v", "u", "s", "p", "a"].includes(e.key.toLowerCase())) ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(e.key.toLowerCase()))
+      ) {
+        e.preventDefault();
+      }
+    });
+
+    // 4. Deteksi jika ekstensi Auto-Translate browser memodifikasi tag <html>
+    const observer = new MutationObserver(() => {
+      const htmlEl = document.documentElement;
+      if (htmlEl.classList.contains("translated-ltr") || htmlEl.classList.contains("translated-rtl") || htmlEl.lang !== "en") {
+        htmlEl.lang = "en";
+        triggerViolation("Penggunaan fitur Auto-Translate terdeteksi");
+      }
+    });
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class", "lang"] });
+  }
+
+  // =========================================================================
+  // PENILAIAN & PENGIRIMAN KE GOOGLE SHEETS
+  // =========================================================================
+  document.getElementById("submitBtn").addEventListener("click", () => {
+    if (confirm("Apakah Anda yakin ingin mengakhiri ujian dan mengirim jawaban sekarang?")) {
+      finishExam("Selesai Normal");
+    }
+  });
+
+  function finishExam(statusText) {
+    if (examFinished) return;
+    examFinished = true;
+    clearInterval(timerInterval);
+
+    let totalPoints = 0; // Maksimal 30 poin (1 poin per nomor)
+    let logAnswers = [];
+
+    questions.forEach(item => {
+      if (item.type === "mc") {
+        const selected = document.querySelector(`input[name="q_${item.id}"]:checked`);
+        const val = selected ? selected.value : "-";
+        if (val === item.ans) totalPoints += 1;
+        logAnswers.push(`${item.id}:${val}`);
+      }
+      else if (item.type === "tf") {
+        let subCorrect = 0;
+        let subAns = [];
+        item.statements.forEach((st, idx) => {
+          const selected = document.querySelector(`input[name="q_${item.id}_${idx}"]:checked`);
+          const val = selected ? selected.value : "-";
+          if (val === st.ans) subCorrect++;
+          subAns.push(val);
+        });
+        totalPoints += (subCorrect / item.statements.length);
+        logAnswers.push(`${item.id}:[${subAns.join(",")}]`);
+      }
+      else if (item.type === "multi") {
+        const checked = Array.from(document.querySelectorAll(`input[name="q_${item.id}"]:checked`)).map(el => el.value).sort();
+        const correctArr = [...item.ans].sort();
+        let matchCount = 0;
+        checked.forEach(v => {
+          if (correctArr.includes(v)) matchCount++;
+        });
+        if (checked.length === correctArr.length && matchCount === correctArr.length) {
+          totalPoints += 1;
+        } else {
+          totalPoints += (matchCount / correctArr.length) * 0.5; // Skor parsial jika sebagian benar
+        }
+        logAnswers.push(`${item.id}:(${checked.join("") || "-"})`);
+      }
+      else if (item.type === "matching") {
+        let subCorrect = 0;
+        let subAns = [];
+        item.pairs.forEach((p, idx) => {
+          const val = document.getElementById(`q_${item.id}_${idx}`).value || "-";
+          if (val === p.ans) subCorrect++;
+          subAns.push(val);
+        });
+        totalPoints += (subCorrect / item.pairs.length);
+        logAnswers.push(`${item.id}:{${subAns.join(",")}}`);
+      }
+    });
+
+    const finalScore = Math.round((totalPoints / 30) * 100);
+    const minsLeft = Math.floor(timeRemaining / 60);
+    const secsLeft = timeRemaining % 60;
+    const sisaWaktuStr = `${minsLeft}m ${secsLeft}d`;
+
+    // Tampilkan layar hasil
+    document.getElementById("examHeader").classList.add("hidden");
+    document.getElementById("examScreen").classList.add("hidden");
+    document.getElementById("resultScreen").classList.remove("hidden");
+
+    document.getElementById("finalScoreDisplay").textContent = finalScore;
+    document.getElementById("finalDetailDisplay").textContent = `Poin tercapai: ${totalPoints.toFixed(2)} dari 30 soal | Status: ${statusText}`;
+    document.getElementById("resultMessage").textContent = `Terima kasih, ${studentData.nama} (${studentData.kelas}).`;
+
+    // Kirim data ke Google Sheets
+    const payload = {
+      nama: studentData.nama,
+      kelas: studentData.kelas,
+      absen: studentData.absen,
+      skor: finalScore,
+      totalBenar: totalPoints.toFixed(2),
+      status: statusText,
+      pelanggaran: violations,
+      sisaWaktu: sisaWaktuStr,
+      detailJawaban: logAnswers.join(" | ")
+    };
+
+    const syncStatusEl = document.getElementById("syncStatus");
+    if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.includes("PASTE_URL")) {
+      syncStatusEl.style.color = "var(--danger)";
+      syncStatusEl.textContent = "⚠️ URL Google Sheets belum diatur oleh guru di dalam kode.";
+      return;
+    }
+
+    syncStatusEl.style.color = "var(--warning)";
+    syncStatusEl.textContent = "⏳ Mengirim hasil ke Google Sheets guru...";
+
+    fetch(GOOGLE_SCRIPT_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    })
+    .then(() => {
+      syncStatusEl.style.color = "var(--success)";
+      syncStatusEl.textContent = "✅ Nilai berhasil tersimpan ke Google Sheets!";
+    })
+    .catch(() => {
+      syncStatusEl.style.color = "var(--danger)";
+      syncStatusEl.textContent = "❌ Gagal terhubung ke server. Segera lapor dan screenshot layar ini ke guru.";
+    });
+  }
+</script>
+</body>
+</html>
